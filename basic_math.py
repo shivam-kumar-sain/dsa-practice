@@ -78,7 +78,23 @@ class BasicMath:
                     count+=1
             i+=1
         return count==2
-        
+    
+    def gcdOfNumber(self,number1:int,number2:int)->int:
+        # gcd=1
+        # for i in range(1,min(number1,number2)+1):
+        #     if number1%i==0 and number2%i==0:
+        #         gcd=i
+        # return gcd
+        while number1>0 and number2>0:
+            if number1>number2:
+                number1=number1%number2
+            else:
+                number2=number2%number1
+        if number1==0:
+            return number2
+        else:
+            return number1
+
 basic_math_obj=BasicMath()
 print(basic_math_obj.countAllDigit(6399))
 print(basic_math_obj.reverseNumber(6399029929))
@@ -86,3 +102,4 @@ print(basic_math_obj.palindromeNumber(122))
 print(basic_math_obj.armstrongNumber(9474))
 print(basic_math_obj.countAllDivisor(36))
 print(basic_math_obj.checkPrintNumber(7))
+print(basic_math_obj.gcdOfNumber(15,20))
